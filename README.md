@@ -1,4 +1,4 @@
-# Login Service
+# Login functionality with database-backed authentication using Spring Boot, Spring Security, and Thymeleaf
 
 A Spring Boot web application for account registration and session-based login. It uses Spring boot, MVC and Thymeleaf for the UI, Spring Security for authentication using PostgreSQL with Spring Data JPA to manage user credentials.
 
