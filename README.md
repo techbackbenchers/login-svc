@@ -73,7 +73,7 @@ Run the test suite with:
 
 The current test suite contains a Spring application context-load test.
 
-### Reference Documentation
+## Reference Documentation
 For further reference, please consider the following sections:
 
 * [Official Gradle documentation](https://docs.gradle.org)
