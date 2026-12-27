@@ -1,12 +1,12 @@
 # Login Service
 
-A Spring Boot web application for account registration and session-based login. It uses Spring MVC and Thymeleaf for the UI, Spring Security for authentication, and PostgreSQL with Spring Data JPA for user storage.
+A Spring Boot web application for account registration and session-based login. It uses Spring boot, MVC and Thymeleaf for the UI, Spring Security for authentication using PostgreSQL with Spring Data JPA to manage user credentials.
 
 ## Features
 
 - Register an account with a full name, email address, and password.
 - Authenticate with the registered email address and password.
-- Store passwords using BCrypt hashing.
+- Store passwords using BCrypt hashing in database.
 - Assign newly registered accounts the `USER` role.
 - View a protected dashboard with the signed-in user's name and role.
 - Log out through Spring Security.
@@ -26,19 +26,19 @@ The application listens on port `9090` and expects PostgreSQL connection setting
 
 | Variable | Description | Example |
 | --- | --- | --- |
-| `DB_URL` | JDBC URL for the PostgreSQL database | `jdbc:postgresql://localhost:5432/login_svc` |
+| `DB_URL` | JDBC URL for the PostgreSQL database | `jdbc:postgresql://localhost:5432/login_db` |
 | `DB_USERNAME` | Database username | `postgres` |
 | `DB_PASSWORD` | Database password | |
 
 For example, in PowerShell:
 
 ```powershell
-$env:DB_URL = "jdbc:postgresql://localhost:5432/login_svc"
+$env:DB_URL = "jdbc:postgresql://localhost:5432/login_db"
 $env:DB_USERNAME = "postgres"
 $env:DB_PASSWORD = "your-local-password"
 ```
 
-Create the `login_svc` database in PostgreSQL before starting the application. Hibernate is configured to update the schema automatically (`ddl-auto: update`); this project does not currently use a database migration tool.
+Create the `login_db` database in PostgreSQL before starting the application. Hibernate is configured to update the schema automatically (`ddl-auto: update`); this project does not currently use a database migration tool.
 
 ## Run
 
