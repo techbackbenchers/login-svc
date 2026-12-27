@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Tech Application</title>
+
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <img
+                th:src="@{/images/back-benchers-logo.png}"
+                alt="Back Benchers Logo"
+                class="brand-logo">
+
+            <h2>Back <u>Benchers</u></h2>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a th:href="@{/dashboard}" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a th:href="@{/profile}" class="nav-link">
+                <span>♙</span> My Profile
+            </a>
+
+            <a th:href="@{/users}" class="nav-link">
+                <span>♧</span> Users
+            </a>
+
+            <a th:href="@{/reports}" class="nav-link">
+                <span>▤</span> Reports
+            </a>
+
+            <p class="nav-heading">PREFERENCES</p>
+
+            <a th:href="@{/settings}" class="nav-link">
+                <span>⚙</span> Settings
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-btn">
+                    <span>↪</span> Logout
+                </button>
+            </form>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navbar -->
+        <header class="topbar">
+
+            <div class="page-title">
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's what's happening today.</p>
+            </div>
+
+            <div class="user-profile">
+
+                <div class="notification">
+                    <span>♧</span>
+                </div>
+
+                <div class="user-details">
+                    <h4 th:text="${user.fullName}">Admin User</h4>
+                    <p th:text="${user.role}">Administrator</p>
+                </div>
+
+                <img
+                    th:src="@{/images/default-profile.png}"
+                    alt="User Profile"
+                    class="profile-image">
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <h1>Hello, <span th:text="${user.fullName}">User</span>!</h1>
+                <p>Welcome to your Back Benchers dashboard.</p>
+            </div>
+
+            <div class="welcome-date">
+                <span>Today's Overview</span>
+                <h3 th:text="${#temporals.format(#temporals.createNow(), 'dd MMM yyyy')}">
+                    26 Dec 2026
+                </h3>
+            </div>
+
+        </section>
+
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon users-icon">♙</div>
+                <div class="stat-info">
+                    <p>Total Users</p>
+                    <h2 th:text="${totalUsers}">1,250</h2>
+                    <span>Registered users</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon active-icon">✓</div>
+                <div class="stat-info">
+                    <p>Active Users</p>
+                    <h2 th:text="${activeUsers}">980</h2>
+                    <span>Currently active</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pending-icon">◷</div>
+                <div class="stat-info">
+                    <p>Pending Requests</p>
+                    <h2 th:text="${pendingRequests}">25</h2>
+                    <span>Awaiting approval</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon report-icon">▤</div>
+                <div class="stat-info">
+                    <p>Total Reports</p>
+                    <h2 th:text="${totalReports}">145</h2>
+                    <span>Generated reports</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-grid">
+
+            <!-- Recent Activities -->
+            <div class="content-card activities-card">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Recent Activities</h3>
+                        <p>Latest activities in your application</p>
+                    </div>
+
+                    <a th:href="@{/activities}">View All</a>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>User</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="activity : ${recentActivities}">
+
+                                <td th:text="${activity.description}">
+                                    New user registered
+                                </td>
+
+                                <td th:text="${activity.username}">
+                                    John
+                                </td>
+
+                                <td th:text="${#temporals.format(activity.createdAt, 'dd MMM yyyy')}">
+                                    26 Dec 2026
+                                </td>
+
+                                <td>
+                                    <span
+                                        class="status"
+                                        th:classappend="${activity.status == 'Completed'} ? ' completed' : ' pending'"
+                                        th:text="${activity.status}">
+                                        Completed
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(recentActivities)}">
+                                <td colspan="4" class="empty-message">
+                                    No recent activities found.
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Actions -->
+            <div class="content-card quick-actions">
+
+                <div class="card-header">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Frequently used options</p>
+                    </div>
+                </div>
+
+                <a th:href="@{/register}" class="action-link">
+                    <span class="action-icon">＋</span>
+                    <div>
+                        <h4>Add New User</h4>
+                        <p>Register a new user</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a th:href="@{/users}" class="action-link">
+                    <span class="action-icon">♙</span>
+                    <div>
+                        <h4>Manage Users</h4>
+                        <p>View and manage users</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a th:href="@{/reports}" class="action-link">
+                    <span class="action-icon">▤</span>
+                    <div>
+                        <h4>Generate Report</h4>
+                        <p>View application reports</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+                <a th:href="@{/settings}" class="action-link">
+                    <span class="action-icon">⚙</span>
+                    <div>
+                        <h4>Settings</h4>
+                        <p>Manage your preferences</p>
+                    </div>
+                    <span class="arrow">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            © 2026 My Application. All rights reserved.
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

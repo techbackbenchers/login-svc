@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Tech Application</title>
+
+    <link rel="stylesheet" th:href="@{/css/register.css}">
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="register-card">
+
+        <div class="logo">
+            <img
+                th:src="@{/images/back-benchers-logo.png}"
+                alt="Back Benchers Logo"
+                class="brand-logo">
+
+            <h2>Create Account</h2>
+            <p>Join the Back <u>Benchers</u> community</p>
+        </div>
+
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <div class="success-message"
+             th:if="${success}"
+             th:text="${success}">
+        </div>
+
+        <form th:action="@{/register}"
+              th:object="${user}"
+              method="post">
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    th:field="*{fullName}"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    th:field="*{username}"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        th:field="*{password}"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword('password', this)">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div class="terms">
+                <label>
+                    <input type="checkbox" name="terms" required>
+                    I agree to the Terms and Conditions
+                </label>
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account
+                <span>→</span>
+            </button>
+
+        </form>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <p class="login-text">
+            Already have an account?
+            <a th:href="@{/login}">Sign In</a>
+        </p>
+
+        <div class="footer">
+            © 2026 My Application. All rights reserved.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(id, button) {
+        const password = document.getElementById(id);
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "Hide";
+        } else {
+            password.type = "password";
+            button.textContent = "Show";
+        }
+    }
+</script>
+
+</body>
+</html>

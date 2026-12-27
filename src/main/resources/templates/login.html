@@ -35,6 +35,16 @@
              th:if="${param.error}">
             Invalid username or password.
         </div>
+        
+        <div class="error-message"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <div class="success-message"
+             th:if="${success}"
+             th:text="${success}">
+        </div>
 
         <div class="success-message"
              th:if="${param.logout}">
